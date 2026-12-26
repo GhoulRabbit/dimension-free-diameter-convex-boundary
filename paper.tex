@@ -1,0 +1,560 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Rad}{\operatorname{Rad}}
+\hypersetup{pdftitle={Dimension-free diameter bounds for manifolds with nonnegative Ricci curvature and uniformly convex boundary},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Dimension-free diameter bounds for manifolds\\ with nonnegative Ricci curvature\\ and uniformly convex boundary\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+For complete manifolds with nonnegative Ricci curvature and boundary principal curvatures at least one, we improve the diameter bound of order $\sqrt n$ in Fujitani's proof of Li's compactness conjecture to a bound strictly below $4$ in every dimension $n\ge2$.
+As $n\to\infty$ and $r\downarrow0$, the supremum of the diameters of $n$-manifolds with inradius at most $r$ is asymptotic to $\pi\sqrt{1-e^{-nr}}$, with no restriction on $nr$. Smooth balls with positive Ricci curvature and principal curvatures greater than one realize the asymptotic bound. In each fixed dimension $n\ge3$ there are also arbitrarily small smooth perturbations of the unit ball satisfying these strict bounds and having diameter greater than $2$.
+For the upper estimates we construct conformal factors from the distance to the boundary and retain a weight in the geodesic index form. The lower examples use a varying angular radius over a thin two-dimensional domain.
+
+\section{Diameter and inradius}
+
+Let $M^n$, $n\ge2$, be a complete connected smooth Riemannian manifold with nonempty smooth boundary. We use the length distance $d$ of $M$, write
+\[
+ D=\diam M,\qquad \rho(x)=d(x,\partial M),\qquad R=\sup_M\rho,
+\]
+and set $\II(X,Y)=\langle\nabla_X\nu,Y\rangle$ for the outward unit normal $\nu$. Our normalization is
+\begin{equation}\label{main}
+ \Ric_M\ge0,\qquad \II\ge g_{\partial M}.
+\end{equation}
+For a principal curvature bound $\kappa>0$ the statements apply to $\kappa D$ and $\kappa R$.
+
+Li \cite[Theorem 1.1 and Conjecture 1.3]{Li} proved $R\le1$ under a mean curvature bound and asked whether \eqref{main} forces compactness and a finite fundamental group. Yan and Zhu \cite{YZ} settled this conjecture. Fujitani \cite[(15)]{F} subsequently obtained
+\[
+ D\le\sqrt{\frac{2(n+1)(n+2)}{n-1}}
+\]
+by a two-sided estimate for the Neumann spectral gap. We ask how large $D$ can be when the dimension is unrestricted. Under nonnegative sectional curvature, the radius bounds of Ge and Li \cite[Theorems 0.2 and 1.7]{GL} give
+\[
+ D\le 2\sqrt{2R-R^2}\le2 .
+\]
+The first upper bound tends to zero with $R$ uniformly in dimension. We show that both conclusions fail under \eqref{main}. The second already fails arbitrarily close to the Euclidean metric.
+
+\begin{theorem}\label{bounds}
+Suppose \eqref{main} holds and $n\ge3$. Put
+\[
+ m=n-1,\qquad a=\frac{m-1}{m},\qquad c=\frac{m-2}{m}.
+\]
+Then
+\begin{align}
+ D&\le \pi\exp\left(\frac{c}{2}\left(R-\frac{a}{2}R^2\right)\right),\label{bound1}\\
+ D&\le \frac1a\left(\frac{2\pi}{3}+\sqrt3\right).\label{bound2}
+\end{align}
+In particular $D<4$ for every $n$, and $D\le\pi$ for $n=3$.
+\end{theorem}
+
+For $n\ge3$ and $0<r<1$, let $D_n(r)$ be the supremum of the diameters under \eqref{main} in dimension $n$ with $R\le r$. Write $D_n^+(r)$ for the corresponding supremum restricted to smooth metrics on a closed ball with both inequalities in \eqref{main} strict.
+
+\begin{theorem}\label{interval}
+Along every sequence $n\to\infty$, $r\downarrow0$,
+\begin{equation}\label{thin}
+ D_n^+(r)\ \sim\ D_n(r)\ \sim\ \pi\sqrt{1-e^{-nr}} .
+\end{equation}
+Here $\sim$ denotes that the ratio tends to one, including when $nr\to0$. The relative errors for both suprema are $O((r+1/n)^{1/5})$. In particular
+\[
+ \lim_{r\downarrow0}\sup_{n\ge3}D_n(r)=\pi .
+\]
+\end{theorem}
+
+When $nr\to0$, the optimal diameter is thus asymptotic to $\pi\sqrt{nr}$. For $nr\to\infty$ it tends to $\pi$, with a continuous transition at every intermediate scale. The examples, after division of distances by $\sqrt{1-e^{-nr}}$, can be chosen to converge to an interval of length $\pi$.
+
+\begin{theorem}\label{perturb}
+For every fixed $n\ge3$, the Euclidean metric on the closed unit ball is the smooth limit of metrics with $\Ric>0$, $\II>g_{\partial M}$ and $D>2$.
+\end{theorem}
+
+For each fixed $n\ge3$ the diameter tends to zero with the inradius, by \eqref{fixed} below. The exact supremum of $D$ without the restriction on $R$ remains open.
+
+In dimension two \eqref{main} implies the sectional curvature hypothesis of Ge and Li. For $n\ge3$ our proof of Theorem~\ref{bounds} uses compactness from \cite{YZ}. The geodesic argument is related to the conformal method of Shen and Ye \cite{SY}. Here boundary convexity supplies a normal derivative bound on the conformal factor, and Laplacian comparison supplies a bulk term of size $n-1$. A change of test function preserves this term in high dimension. The remaining one-dimensional weight has two uses. Its oscillation is small on manifolds of small inradius, and a second choice of conformal factor makes the potential grow at least as the cube of the weight regardless of its oscillation.
+
+\section{A weighted index form}
+
+Throughout this section $n\ge3$. In the first lemma the prime on a function along a curve denotes differentiation with respect to original arclength.
+
+\begin{lemma}\label{index}
+Suppose a smooth function $f\ge0$ on $M$ satisfies
+\begin{equation}\label{factor}
+ \partial_\nu f>-1,\qquad
+ -\Delta f\ge a|\nabla f|^2+m V(f)
+\end{equation}
+for a positive continuous function $V$. For any two distinct interior points there is a smooth curve of length $\ell$ joining them such that, with $w=e^{cf}$ along the curve,
+\begin{equation}\label{indexq}
+ \int_0^\ell w\big(\phi'^2-V(f)\phi^2\big)\dd s\ge0
+       \qquad(\phi\in H^1_0(0,\ell)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a shortest curve for $\widetilde g=e^{2f}g$. Its boundary second fundamental form is $e^f(\II+\partial_\nu f\,g_{\partial M})>0$. Thus the curve is an interior geodesic. Indeed near a boundary point extend the metric smoothly and take a small convex normal neighborhood. The signed distance to the boundary, positive inside, is strictly concave on vectors tangent to its levels there. A short geodesic joining points inside cannot have a nonpositive interior minimum of that distance. The local minimizing property then excludes contact.
+
+Let $T$ be the original unit tangent. The conformal geodesic equation gives $\nabla_TT=\nabla f-f'T$. Hence
+\[
+ \widetilde{\Ric}(T,T)=\Ric(T,T)-(m-1)f''-\Delta f,
+\]
+since $f''=\Hess f(T,T)+|\nabla f|^2-f'^2$. Sum the index forms on $m$ parallel orthonormal normal fields for $\widetilde g$, each multiplied by a function $v$ vanishing at the ends. As $\dd\widetilde s=e^f\dd s$, nonnegative Ricci curvature gives
+\[
+ 0\le \int_0^\ell e^{-f}
+   \left[m v'^2+\big((m-1)f''+\Delta f\big)v^2\right]\dd s .
+\]
+Set $v=e^{af}\phi$. Integration by parts in the $f''$ term cancels the mixed term because $ma=m-1$. The coefficient of $f'^2\phi^2$ is
+$ma^2-(m-1)(2a-1)=a$. We obtain
+\[
+ 0\le\int_0^\ell e^{cf}\left[m\phi'^2+
+                (a f'^2+\Delta f)\phi^2\right]\dd s .
+\]
+Now \eqref{factor} implies \eqref{indexq}. Approximation gives the full test class.
+\end{proof}
+
+\begin{lemma}\label{barrier}
+Suppose $V$ is smooth, positive and nondecreasing on $[0,\infty)$. Let $F$ be smooth on $[0,R]$, with $F(0)=0$, $F'\ge0$, $F'(0)<1$, and
+\begin{equation}\label{ode}
+ \frac{mF'(t)}{1-t}-F''(t)
+       \ge aF'(t)^2+m V(F(t))\qquad (0<t<R).
+\end{equation}
+There is a smooth $f$ satisfying \eqref{factor} and $0\le f\le F(\rho)$.
+\end{lemma}
+
+\begin{proof}
+The distance function satisfies
+\[
+ R\le1,\qquad \Delta\rho\le-\frac{m}{1-\rho}
+\]
+off the cut locus. In fact along an inward normal the logarithmic derivative $h$ of its volume density starts at most at $-m$ and satisfies $h'\le-h^2/m$ by the Riccati equation. The density vanishes by time one if the normal still minimizes. For the weak comparison, integrate along each normal up to its cut time. The term at its upper endpoint in $-\int\langle\nabla\rho,\nabla\zeta\rangle$ is minus the product of the density and $\zeta$ for any nonnegative interior test $\zeta$. This term has the required sign. The same argument with the nonnegative derivative of $e^{aF}$ and \eqref{ode} shows that $U=e^{aF(\rho)}$ satisfies weakly
+\[
+ -\Delta U\ge amU V(a^{-1}\log U),\qquad U|_{\partial M}=1.
+\]
+This formulation avoids evaluating the comparison denominator at the cut locus.
+
+Solve $-\Delta u=am uV(a^{-1}\log u)$ with boundary value one between the subsolution $1$ and supersolution $U$. Explicitly, start with $u_0=1$ and solve the Dirichlet problems with $u_j$ on the right and $u_{j+1}$ on the left. Comparison gives $1\le u_j\le u_{j+1}\le U$. Uniform boundedness of the right sides gives $W^{2,q}$ bounds for every finite $q>1$. Passing to the limit and using boundary regularity gives a smooth solution. Then $f=a^{-1}\log u$ has the required differential inequality, and $0\le f\le F(\rho)$ with equality at the boundary gives $\partial_\nu f\ge-F'(0)>-1$.
+\end{proof}
+
+\subsection{The two comparison functions}
+
+\begin{proof}[Proof of Theorem~\ref{bounds}]
+Fix $0<b<1$. First take $F(t)=b(t-at^2/2)$, $V=b$. Since $(1-at)/(1-t)\ge1$ and $ab\ge aF'^2$, condition \eqref{ode} holds. In \eqref{indexq} take $\phi=\sin(\pi s/\ell)$. Then
+\[
+ b\le e^{cF(R)}\pi^2/\ell^2.
+\]
+As $\ell$ is at least the original distance, passage to $b\uparrow1$ and density of interior points give \eqref{bound1}.
+
+For \eqref{bound2} take $F(t)=-\log(1-bt)$ and $V(f)=a^2 b^2 e^{2f}$. Indeed,
+\[
+ \frac{mF'}{1-t}-F''-aF'^2
+ \ge (m-1-a)b^2 e^{2F}=m a^2 b^2 e^{2F}.
+\]
+Put $\lambda=ab$. Since $0\le c\le1$ and $f\ge0$, \eqref{indexq} gives
+\begin{equation}\label{cubic}
+ \int_0^\ell w\phi'^2\dd s\ge
+       \lambda^2\int_0^\ell w^3\phi^2\dd s,\qquad w\ge1.
+\end{equation}
+Let $y$ be a positive first Dirichlet eigenfunction of $-(w y')'=\mu w^3 y$. Thus $\mu\ge\lambda^2$. The function $z=-wy'/(\lambda y)$ increases from $-\infty$ to $+\infty$ and satisfies
+\[
+ z'\ge\lambda\left(w^3+\frac{z^2}{w}\right)\ge\lambda\,G(z),
+ \qquad G(z)=
+ \begin{cases}
+  1+z^2 & |z|\le\sqrt3,\\
+  4(|z|/\sqrt3)^{3/2} & |z|>\sqrt3 .
+ \end{cases}
+\]
+The second inequality minimizes over $w\ge1$. Integration yields
+\[
+ \lambda\ell\le\int_{\R}\frac{\dd z}{G(z)}
+ =2\arctan\sqrt3+\sqrt3=\frac{2\pi}3+\sqrt3.
+\]
+Letting $b\uparrow1$ proves \eqref{bound2}.
+
+For $2\le m\le24$, the exponent in \eqref{bound1} is at most
+$(m-2)(m+1)/(4m^2)\le275/1152$ and $\pi e^{275/1152}<4$.
+For $m\ge25$, use $(25/24)(2\pi/3+\sqrt3)<4$ in \eqref{bound2}.
+\end{proof}
+
+\subsection{The upper bound at a prescribed inradius}
+
+The comparison function can be made more efficient at small inradius by having its derivative vanish at the deepest level. Suppose $R\le r<1$, write $Q=1-(1-r)^n$ and define $F(0)=0$ and
+\[
+ F'(t)=\frac bQ\left((1-t)-\frac{(1-r)^n}{(1-t)^{n-1}}\right),
+ \qquad 0\le t\le r,\qquad 0<b<1.
+\]
+Then $0\le F'\le b$, $F'(0)=b$, $F'(r)=0$ and
+\[
+ \frac{mF'(t)}{1-t}-F''(t)=\frac{bn}{Q}.
+\]
+Use Lemma~\ref{barrier} with the constant $V=(bn/Q-ab^2)/m$. The sine test in \eqref{indexq}, now with $1\le w\le e^{cr}$, gives after passage to $b\uparrow1$
+\begin{equation}\label{fixed}
+ D_n(r)\le \pi e^{cr/2}\sqrt{\frac{mQ}{n-aQ}} .
+\end{equation}
+For $n\to\infty$ and $r\to0$ we have $Q\sim1-e^{-nr}$. Indeed $nr\le -n\log(1-r)\le nr/(1-r)$ and $1-e^{-t}$ is increasing and concave for $t\ge0$. This proves the upper bound in \eqref{thin} uniformly in the product $nr$.
+
+\section{Long balls of small inradius}\label{construction}
+
+For the reverse inequality in Theorem~\ref{interval}, put $p=n-2$. Let $\delta>0$ denote the prescribed upper bound on the inradius and write
+\[
+ d=\sqrt{1-e^{-p\delta}},\qquad
+ \frac{\delta}{d^2}\le \frac1p+\delta .
+\]
+We work along any sequence $p\to\infty$, $\delta\downarrow0$. All occurrences of $o(1)$ before the final smoothing refer to this limit, with the constants chosen below fixed. The inequality above follows from $e^u\ge1+u$.
+
+We describe the source of $d$. On a two-dimensional base with metric $N(s)^2\dd x^2+\dd s^2$, let $s$ be the short radial variable and let a spherical fiber have radius proportional to $F(s)\cos(kx/d)$. Write $v=N'$. The axial Ricci inequality on the base becomes
+\[
+ N\left(\frac{v'}p+v\frac{F'}F\right)\le\frac{k^2}{d^2}.
+\]
+We want $N$ close to one and both $v$ and $F'/F$ just above one at the side $s=\delta$. In the model equation $v'/p+v=1/d^2$ with $v(0)=0$, the condition $v(\delta)=1$ gives precisely $d^2=1-e^{-p\delta}$. The cosine then allows axial length approaching $\pi d$. We retain small margins in this equation to handle the mixed Ricci terms, the axis and the two ends.
+
+\subsection{The base and the angular radius}
+
+Fix $0<L<\pi/2$. Choose constants
+\[
+ 1<k<\frac{\pi}{2L},\qquad 1<B<\Lambda<k^2 .
+\]
+Choose $0<\beta<1/4$ so small that $\Lambda(1-2\beta)>1$. Let $\chi$ be a nondecreasing smooth function, zero on $[0,\beta/2]$ and one on $[\beta,\infty)$. On the rectangle $|x|\le Ld$, $0\le s\le\delta$, put
+\[
+ g_0=N^2\dd x^2+\dd s^2,\qquad
+ N(s)=1+\int_0^s v(t)\dd t,\qquad
+ \frac{v'}p+Bv=\frac{\Lambda}{d^2}\chi(s/\delta),\quad v(0)=0.
+\]
+Then $v'\ge0$ by monotonicity of the forcing. Integrating gives
+\[
+ 0\le v(s)\le\frac{\Lambda(1-e^{-Bp\delta})}{B d^2}\le\Lambda,
+ \qquad N=1+O(\delta).
+\]
+In the last bound we used concavity of $1-e^{-t}$. Moreover, for $s\ge(1-\beta)\delta$,
+\begin{equation}\label{vside}
+ v(s)\ge\frac{\Lambda(1-e^{-B(1-2\beta)p\delta})}{B d^2}
+ \ge\min\{\Lambda/B,\Lambda(1-2\beta)\}>1 .
+\end{equation}
+
+Set $U(x)=\cos(kx/d)$ and $j=U'/U$, so $|j|\le J/d$ for a fixed $J$. Take a sufficiently large constant $K$. For each pair $p,\delta$ in the sequence we will choose $\eta>0$ sufficiently small. Define
+\begin{align}
+ \tau&=\eta^2,\qquad F(s)=1+B(\sqrt{s^2+\tau^2}-\tau)-K s^2/d^2,\label{F}\\
+ r(x,s)&=\eta U(x)F(s),\qquad
+ P(x,s)=\frac{r(x,s)s}{\sqrt{r(x,s)^2+s^2}}.\label{radius}
+\end{align}
+The interpolation in \eqref{radius} changes the prescribed radius $r$ to one with slope one at the axis. A related interpolation occurs in \cite{comp}. Here the second derivative of $N$ may be large on the short radial scale. The next estimate includes its full contribution.
+
+\begin{lemma}\label{concave}
+For all sufficiently large indices of the sequence and then sufficiently small $\eta$, throughout $s>0$ we have
+\[
+ \frac{\Hess_{g_0}P}{P}+\frac{N''}{pN}g_0<0,\qquad
+ P_s>0,\qquad |\nabla_{g_0}P|<1 .
+\]
+Moreover $P/s$ extends smoothly as a function of $x,s^2$ and equals one at $s=0$.
+\end{lemma}
+
+\begin{proof}
+Require $\eta<\delta^2$. Write $l=F'/F$. Since $\delta/d^2=o(1)$, we have $F=1+O(\delta)$ and $0\le l\le B$ for fixed $K$. Indeed $F'=s(B/\sqrt{s^2+\tau^2}-2K/d^2)\ge0$. Set
+\[
+ \theta=\frac{s^2}{s^2+r^2}.
+\]
+Logarithmic differentiation gives
+\begin{align}
+ \frac{P_x}P&=\theta j,\qquad
+ \frac{P_s}P=\frac{1-\theta}{s}+\theta l,\label{firstP}\\
+ \frac{\Hess_{g_0}P}{P}
+ &=\theta\frac{\Hess_{g_0}r}{r}
+  +(1-\theta)\frac{\Hess_{g_0}s}{s}
+  -3\theta(1-\theta)(\dd\log r-\dd\log s)^{\otimes2} .\label{hessP}
+\end{align}
+In particular $0<P_s=\sqrt{1-\theta}(1-\theta+\theta sl)\le\sqrt{1-\theta}$. Also $|P_x|/N\le (\delta J/d)\theta$, proving the gradient bound. Smoothness at the axis follows from evenness of $F$.
+
+In $x,s$ coordinates the matrix of $\Hess_{g_0}r/r+(N''/(pN))g_0$ is
+\[
+ \begin{pmatrix}
+ -k^2/d^2+N(vl+v'/p) & j(l-v/N)\\
+ j(l-v/N)&-2K/(d^2F)+v'/(pN)+E
+ \end{pmatrix},
+ \qquad E=\frac{B\tau^2}{F(s^2+\tau^2)^{3/2}} .
+\]
+With $E$ omitted this matrix is bounded above by $-\gamma I/d^2$ for a fixed $\gamma>0$. Indeed, multiply by $d^2$. The first entry is at most $-k^2+N\Lambda$ by the equation for $v$. The absolute mixed entry is at most $J(B+\Lambda)$ since $d\le1$. The last entry is at most $-2K/F+\Lambda$. Thus one may choose $K$ first, and then take the sequence index sufficiently large.
+
+On $s\ge\beta\delta/2$, with $p,\delta$ fixed, $E\to0$ and $\theta\to1$ uniformly as $\eta\downarrow0$. Formula \eqref{hessP} gives the asserted bound there. On $0<s\le\beta\delta/2$ we have $N=1$ and $\Hess_{g_0}s=0$. The error $E$ can be large near zero. The last term of \eqref{hessP} absorbs it because, for fixed $p,\delta$,
+\begin{equation}\label{errorP}
+ \sup_{0<s\le\beta\delta/2}\frac{E s^2}{1-\theta}\longrightarrow0
+ \qquad(\eta\downarrow0).
+\end{equation}
+Indeed $r$ lies between fixed positive multiples of $\eta$. For $s\le\eta$, $E s^2=O(\tau)$ and $1-\theta$ is bounded below. For $s\ge\eta$ the quotient is $O(\tau^2s/\eta^2)$. For a vector $(u,z)$ put $q=ju+(l-1/s)z$. As $1-sl\ge1/2$,
+\[
+ E z^2\le8 E s^2(q^2+J^2u^2/d^2).
+\]
+By \eqref{errorP} this is at most $3(1-\theta)q^2+\gamma u^2/(2d^2)$ for small $\eta$. Division of \eqref{hessP} by $\theta$ proves the remaining assertion.
+\end{proof}
+
+\subsection{Interior curvature and smooth ends}
+
+On the ball to be specified below we use the metric
+\begin{equation}\label{longmetric}
+ g=N^2\dd x^2+\dd s^2+P^2g_{\mathbb S^p},\qquad
+ s=|y|,\quad y\in\R^{p+1}.
+\end{equation}
+It is smooth at the axis by Lemma~\ref{concave}. The Ricci tensor on the base equals
+\[
+ -\frac{N''}N g_0-p\,\frac{\Hess_{g_0}P}{P},
+\]
+positive definite for $s>0$ by that lemma. There are no mixed base and sphere components. Since $N''\ge0$, the sphere coefficient relative to $g_{\mathbb S^p}$ is
+\[
+ (p-1)(1-|\nabla_{g_0}P|^2)-P\Delta_{g_0}P>0 .
+\]
+Thus $\Ric_g\ge0$ everywhere by continuity. We will make it positive at the axis after checking boundary convexity.
+
+Put $\delta_0=(1-\beta/4)\delta$. For a sufficiently large fixed $C_0$ take
+\begin{equation}\label{cap}
+ q=\left\lceil\frac{C_0 Ld}{\sqrt{\delta}}\right\rceil,\quad
+ H(x)=\delta_0\left(1-(x/(Ld))^{2q}\right),\quad
+ h(x)=\sqrt{H(x)(H(x)+2\tau)} .
+\end{equation}
+Set $\Omega=\{(x,y):|x|\le Ld,\ |y|\le h(x)\}$. Since $h^2$ has simple zeros at both ends, $h(x)/\sqrt{(Ld)^2-x^2}$ extends smoothly and positively to the closed interval. Scaling the transverse coordinates of a ball by this quotient gives a smooth ball. We have $h\le\delta_0+\tau<\delta$.
+
+\begin{lemma}\label{convex}
+For all sufficiently large sequence indices and sufficiently small $\eta$, all boundary principal curvatures of $(\Omega,g)$ exceed one.
+\end{lemma}
+
+\begin{proof}
+At $s=h(x)>0$ the principal curvatures in the axial and angular directions are respectively
+\begin{equation}\label{side}
+ \frac{NN'-h''+2h'^2 N'/N}{N^2(1+h'^2/N^2)^{3/2}},
+ \qquad
+ \frac{P_s-h'P_x/N^2}{P\sqrt{1+h'^2/N^2}} .
+\end{equation}
+Indeed the outward normal is $(\partial_s-h'N^{-2}\partial_x)/\sqrt{1+h'^2/N^2}$. Taking minus the normal component of the graph acceleration and the normal derivative of $\log P$ gives \eqref{side}.
+
+From \eqref{cap} and $\delta/d^2=o(1)$ we have $|H'|\le C\sqrt\delta$, $H''\le0$, and on $H\le(1-\beta)\delta$,
+\[
+ -H''\ge4,\qquad |H'|\ge c_0\sqrt\delta
+\]
+for a fixed $c_0>0$. Indeed $(|x|/(Ld))^{2q}\ge3\beta/4$ there and $\delta_0 q^2/(Ld)^2\ge(1-\beta/4)C_0^2$, so these bounds hold on choosing $C_0$ large depending on $\beta$. Also
+\[
+ h'=\frac{H+\tau}{h}H',\qquad
+ h''=\frac{H+\tau}{h}H''-\frac{\tau^2 H'^2}{h^3}.
+\]
+On $h\ge\tau$ we have $|h'|\le C\sqrt{\delta}$. If $h\ge(1-\beta)\delta$, then \eqref{vside} applies to $N'$, and otherwise $-h''\ge4$. Both alternatives give the first strict bound in \eqref{side}. For the second, $|h'P_x/P|\le CJ\sqrt\delta/d=o(1)$. When $h\ge\eta$, \eqref{F} gives $l(h)\ge B-O(\delta/d^2)-O(\eta^2)$, so \eqref{firstP} gives $P_s/P\ge B-o(1)$. When $h\le\eta$ we have $1-\theta\ge c_1>0$, whence $P_s/P\ge c_1/h$. These estimates prove the second strict bound for $h\ge\tau$.
+
+Finally on $0<h<\tau$, $|h'|\le C\tau\sqrt\delta/h$ and
+$-h''\ge c_0^2\delta\tau^2/h^3$. The first curvature is bounded below by a positive constant times $\delta/\tau$. The second is bounded below by
+\[
+ \frac{c_1}{h+C\tau\sqrt\delta}-\frac{J}{d}.
+\]
+Both bounds exceed one with a uniform margin for small $\eta$ at fixed $p,\delta$. Smoothness gives the claim at the tips.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{interval}]
+Take $\widehat g=e^{-2\sigma s^2}g$ with $0<\sigma<1$ small. Since $N'\ge0$ and $P_s>0$, the Hessian of $s^2$ is nonnegative and $\Delta s^2\ge2$. The conformal formula gives
+\[
+ \Ric_{\widehat g}
+ =\Ric_g+p\sigma\Hess s^2+\sigma(\Delta s^2)g
+    +p\sigma^2\big(\dd(s^2)^{\otimes2}-|\nabla s^2|^2g\big)>0
+\]
+for small $\sigma$ at fixed $p,\delta,\eta$. Boundary convexity persists by Lemma~\ref{convex} and compactness.
+
+The radial distances from any point to the axis and to the boundary at the same $x$ are at most $\delta$. Thus $R\le\delta$. On the axis $N=1$, so projection to $[-Ld,Ld]$ gives
+\[
+ e^{-\sigma\delta^2}|x(P)-x(Q)|
+ \le d_{\widehat g}(P,Q)
+ \le |x(P)-x(Q)|+2\delta .
+\]
+The lower bound follows by integrating the $x$ component of speed along any curve. In particular $D_n^+(\delta)\ge 2Ld e^{-\sigma\delta^2}$. Since $p=n-2$, concavity of $1-e^{-t}$ gives
+\[
+ 1-\frac{2}{n}\le
+ \frac{d^2}{1-e^{-n\delta}}\le 1.
+\]
+Taking the lower limit and then letting $L$ increase to $\pi/2$ proves the lower bound matching \eqref{fixed}. Moreover $\delta/d\to0$, so after division by $d$ the projection has distortion tending to zero. Letting $L$ increase to $\pi/2$ along a diagonal gives the stated interval limit. Finally \eqref{bound1} bounds $\sup_{n\ge3}D_n(r)$ by $\pi e^{r/2}$, and choosing $n$ so that $nr\to\infty$ gives the matching lower limit.
+\end{proof}
+
+\subsection{A uniform error estimate}
+
+We justify the rate in Theorem~\ref{interval} by giving a simultaneous choice of parameters in the preceding proof. The upper bound \eqref{fixed} has relative error at most $O(r+1/n)$ on the upper side, by the comparison for $Q$ following that formula. For the lower bound put
+\[
+ \beta=C_*(\delta+1/p)^{1/5},\qquad
+ B=1+\beta,\qquad \Lambda=1+4\beta,\qquad
+ k=1+6\beta,\qquad L=(\pi/2-\beta)/k.
+\]
+Take $K=C_1\beta^{-3}$ and $C_0=C_2\beta^{-1/2}$ in \eqref{F} and \eqref{cap}, with sufficiently large absolute constants $C_1,C_2$. We choose the absolute constant $C_*\ge1$ last. All estimates below hold for sufficiently small $\beta$.
+
+Indeed $J=O(\beta^{-1})$, $\delta/d^2\le(\beta/C_*)^5$ and $K\delta/d^2=O(\beta^2)$. Thus $F$ is increasing and $l\ge1+\beta-O(\beta^2)$ at $s\ge\eta$ for small enough $\eta$. In the matrix estimate of Lemma~\ref{concave}, after multiplication by $d^2$ and omission of $E$, the first diagonal entry is at most $-6\beta$, the mixed entry is $O(\beta^{-1})$, and the second diagonal entry is at most $-C_1\beta^{-3}$. This suffices for negative definiteness. The subsequent limits in $\eta$, including \eqref{errorP}, are taken separately for each $p,\delta$, so they require no uniform margin.
+
+The right side of \eqref{vside} is at least $1+\beta$. The choice of $C_0$ keeps $-H''\ge4$ in the cap region of Lemma~\ref{convex}. On $h\ge\tau$ we have
+\[
+ |h'|=O(\beta^{-1/2}\sqrt\delta),\qquad
+ |h'P_x/P|\le C\beta^{-3/2}\sqrt{\delta/d^2}
+             \le C C_*^{-5/2}\beta .
+\]
+Taking $C_*$ large makes this last error at most $\beta/4$, and $h'^2=O(\beta^4)$. This preserves both strict bounds in \eqref{side} for $h\ge\eta$. For $h<\eta$ the lower bounds for $|H'|$ and $1-\theta$ are now positive multiples of $\sqrt{\beta\delta}$ and $\beta^2$, respectively, since $\min U=\sin\beta$. We take $\eta$ sufficiently small for each fixed set of parameters. Consequently $2L=\pi-O(\beta)$ gives the asserted lower estimate after the same final conformal change.
+
+\section{An explicit deformation in every fixed dimension}\label{fixedsection}
+
+We next prove Theorem~\ref{perturb}. For $p=n-2$ use coordinates $(x,y)\in\R\times\R^{p+1}$, and put
+\[
+ s=|y|,\qquad X=x^2,\qquad Y=s^2.
+\]
+The deformation uses different factors on the meridian and on its spherical orbits. This makes the linearized Ricci inequalities affine in $p$. We first give formulas valid for arbitrary polynomials $u,w$ in $X,Y$, with $v=u+Yw$. Define
+\begin{equation}\label{poly}
+ g_\eps=e^{2\eps u}(\dd x^2+\dd s^2)
+        +s^2e^{2\eps v}g_{\mathbb S^p}.
+\end{equation}
+The constraint $v-u=Yw$ gives smoothness at $s=0$. For a smooth function $\xi$ let the domain be bounded by the radial graph of
+$1+\eps\xi(x)$ over the unit sphere, where $x$ in this expression is the coordinate on that sphere. The metric and the graph depend smoothly on $\eps$.
+
+\subsection{First variations}
+
+At $\eps=0$ the base block of $\partial_\eps\Ric$ in $x,s$ coordinates and its value on a unit angular vector are
+\begin{align}
+ &\begin{pmatrix}A_1&xsB\\xsB&C_1\end{pmatrix}
+    +(p-1)\begin{pmatrix}A&xsB\\xsB&C\end{pmatrix},\qquad
+ H_1+(p-1)H ,\label{riclin}\\
+ &A=-v_{xx}-u_s/s,\quad
+ C=-v_{ss}-2v_s/s+u_s/s,\quad
+ xsB=-v_{xs}-(v_x-u_x)/s,\nonumber\\
+ &A_1=A-\Delta_0 u,\quad C_1=C-\Delta_0 u,\quad
+ H_1=-\Delta_0 v-2v_s/s,\quad H=-2(w+v_s/s),\nonumber
+\end{align}
+where $\Delta_0=\partial_x^2+\partial_s^2$. All seven coefficients are polynomials in $X,Y$. To verify the formulas, the base curvature contributes $-\Delta_0u$ to both diagonal entries. For the warped radius $s e^{\eps v}$, the derivative of its base Hessian divided by the radius has entries
+\[
+ v_{xx}+u_s/s,\qquad v_{xs}+(v_x-u_x)/s,\qquad
+ v_{ss}+2v_s/s-u_s/s.
+\]
+For $P_\eps=s e^{\eps v}$ and $g_{0,\eps}=e^{2\eps u}(\dd x^2+\dd s^2)$ the angular Ricci curvature is
+\[
+ -\frac{\Delta_{g_{0,\eps}}P_\eps}{P_\eps}
+ +(p-1)\frac{1-|\nabla_{g_{0,\eps}}P_\eps|^2}{P_\eps^2}.
+\]
+Differentiation gives the last two expressions in \eqref{riclin}.
+
+Write $\mathcal D=x\partial_x+s\partial_s$. On $X+Y=1$ the first derivatives of the meridional and angular principal curvatures are respectively
+\begin{align}
+ K_1&=\mathcal D u-u+x\xi'-\xi-(1-x^2)\xi'',\label{klin}\\
+ K_2&=\mathcal D v-u+x\xi'-\xi.\nonumber
+\end{align}
+In fact on the fixed sphere these derivatives are $\mathcal D u-u$ by conformal change of geodesic curvature in the base and $\mathcal D v-u$ by taking the normal derivative of $\log(s e^{\eps v})$. Motion of the sphere adds $-\Hess_{\mathbb S^{n-1}}\xi-\xi g_{\mathbb S^{n-1}}$, giving \eqref{klin}.
+
+Finally assume $\xi$ is even and $b_\eps=1+\eps\xi(1)$. Let $\ell_\eps$ be the distance between the two poles $(\pm b_\eps,0)$. Then
+\begin{equation}\label{gain}
+ \ell_\eps=2+2\eps\left(\xi(1)+\int_0^1u(x^2,0)\dd x\right)+O(\eps^2).
+\end{equation}
+Here $u$ is evaluated as a polynomial in $X,Y$. The axial path gives the upper bound. A shortest curve has Euclidean length at most $2+O(\eps)$ by uniform comparison. If the largest $s$ along it is $s_0$, the Euclidean triangle inequality bounds this length below by $2\sqrt{b_\eps^2+s_0^2}$, so $s_0^2=O(\eps)$ for $\eps>0$. The length element along the curve is at least
+$(e^{\eps u(x^2,0)}-O(\eps^2))|\dd x|$. Integration gives the required lower bound.
+
+\Needspace{12\baselineskip}
+\subsection{The coefficients and an integer check}
+
+Take $\xi(x)=45x^{10}$. The arrays below give the coefficients of $u$ and $w$. Row and column indices are the powers of $X$ and $Y$, starting at zero. Blank entries are zero.
+\[
+ \begin{pmatrix}
+ 1&-917&1000&-655&172\\
+ -95&629&-739&297&\\
+ -37&481&-449&&\\
+ 67&-46&&&\\
+ -35&&&&
+ \end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ 606&-1000&741&-207\\
+ -363&523&-239&\\
+ -565&597&&\\
+ 54&&&
+ \end{pmatrix}.
+\]
+We chose these coefficients by seeking a simultaneous positive margin in \eqref{riclin}, \eqref{klin} and \eqref{gain}. We verify the resulting conditions on the whole triangle, including its edges.
+
+For $f=\sum f_{ij}X^iY^j$ of degree $d$ and $N\ge d$, define
+\[
+ B_{kl}^{N}(f)=
+ \frac{\sum_{i,j} f_{ij}(k)_i(l)_j(N-i-j)_{d-i-j}}{(N)_d},
+ \qquad (z)_j=z(z-1)\cdots(z-j+1),\qquad (z)_0=1 .
+\]
+If $k,l$ are nonnegative integers with $k+l\le N$, these are the Bernstein coefficients on $X,Y\ge0,\ X+Y\le1$. Indeed, multiplying the monomial $X^iY^j$ by $(X+Y+(1-X-Y))^{N-i-j}$ yields this coefficient after division by the multinomial coefficient. Thus the minimum of the coefficients is a lower bound for $f$. For $K_1,K_2$ substitute $Y=1-X$ first and take $l=0$.
+
+The table gives the integer part of the minimum, with $\mathscr D(U,V)=UV-XYB^2$.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ f&A_1&C_1&\mathscr D(A_1,C_1)&H_1&A&C&\mathscr D(A,C)&H&K_1&K_2\\ \hline
+ N&128&64&128&4&4&16&16&16&32&16\\
+ \lfloor\min B^N_{kl}\rfloor&8&8&187&659&290&1&2224&1&4&5
+\end{array}
+\]
+For example, $\mathscr D(A_1,C_1)$ has minimum coefficient $3626687581/19370040$ at degree $128$. The entries can be reproduced with integer operations by looping over $k=0,\ldots,N$ and $l=0,\ldots,N-k$, accumulating the numerator in the displayed formula and dividing the smallest numerator by $(N)_d$ with downward rounding. The accompanying file \texttt{check\_polynomials.py} carries out these computations.
+
+\begin{proof}[Proof of Theorem~\ref{perturb}]
+The first two principal minors of each matrix in \eqref{riclin} are positive. The angular coefficients and the derivatives in \eqref{klin} are positive as well. These bounds are strict on the closed triangle and independent of the sign of $x$. The tensor statements at the axis and the poles follow by smoothness and the uniform positive margins. Pull the metric back to the unit ball by a smooth radial deformation equal to the identity near the origin. Since the unperturbed Ricci tensor vanishes and the boundary shape operator is the identity, these first variation tests are unchanged by pullback. Compactness now gives $\Ric>0$ and $\II>g_{\partial M}$ for each fixed $p\ge1$ and all sufficiently small $\eps>0$.
+
+The coefficient in parentheses in \eqref{gain} is
+\[
+ 45+1-\frac{95}{3}-\frac{37}{5}+\frac{67}{7}-\frac{35}{9}
+ =\frac{3974}{315}>0 .
+\]
+Thus the two poles have distance greater than two. The pulled-back metrics converge smoothly to the Euclidean metric.
+\end{proof}
+
+\section*{Acknowledgment}
+
+I asked Astra, an AI assistant from OpenAI, to identify and solve substantial problems from the recent literature. I left the choice of the diameter problem and the approach to Astra. Astra developed the index estimates and metric constructions, used linear programming to find the polynomial coefficients, checked their signs by exact arithmetic, reviewed the literature and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2bp}
+\setlength{\parsep}{0pt}
+\raggedright
+
+\bibitem{F}
+Y. Fujitani,
+A remark on the compactness of manifolds with non-negative Ricci curvature and uniformly convex boundary,
+\arxiv{2611.04866}, 2026.
+
+\bibitem{GL}
+J. Ge and R. Li,
+Radius estimates for Alexandrov space with boundary,
+J. Geom. Anal. \textbf{31} (2021), 619--630. \arxiv{1812.02571}.
+
+\bibitem{Li}
+M. M. Li,
+A sharp comparison theorem for compact manifolds with mean convex boundary,
+J. Geom. Anal. \textbf{24} (2014), 1490--1496. \arxiv{1204.1695}.
+
+\bibitem{comp}
+Z. Nie,
+Sharpness of the Fraser--Li Steklov bound and the Escobar problem on collapsing balls,
+companion manuscript, 2026.
+
+\bibitem{SY}
+Y. Shen and R. Ye,
+On stable minimal surfaces in manifolds of positive bi-Ricci curvatures,
+Duke Math. J. \textbf{85} (1996), 109--116.
+
+\bibitem{YZ}
+Z. Yan and X. Zhu,
+Nonnegative Ricci curvature and uniformly convex boundary forces compactness,
+\arxiv{2605.31477}, 2026.
+
+\end{thebibliography}
+\end{document}
+

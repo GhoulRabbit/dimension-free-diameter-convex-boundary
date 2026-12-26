@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+type: software
+title: "Dimension-free diameter bounds for manifolds with nonnegative Ricci curvature and uniformly convex boundary"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/GhoulRabbit/dimension-free-diameter-convex-boundary"
+url: "https://ghoulrabbit.github.io/dimension-free-diameter-convex-boundary/"
+preferred-citation:
+  type: report
+  title: "Dimension-free diameter bounds for manifolds with nonnegative Ricci curvature and uniformly convex boundary"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/dimension-free-diameter-convex-boundary/tree/v1.0"
